@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift for Duta Inspirasi Podcast Batch 20</title>
+    <!-- Google Fonts for Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Canvas for Cinematic Particles -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Music Control Floating Button -->
+    <button id="music-toggle" class="music-btn" aria-label="Toggle Music">
+        <i class="fas fa-music"></i>
+        <span class="music-wave">
+            <span></span><span></span><span></span>
+        </span>
+    </button>
+
+    <!-- Local / Fallback Audio -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="music/sad-piano.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="slider-container">
+        <!-- SLIDE 1: OPENING -->
+        <div class="slide active" id="slide-1">
+            <div class="slide-content">
+                <div class="glow-orb"></div>
+                <h1 class="main-title tracking-in-expand">SPECIAL GIFT</h1>
+                <div class="reveal-wrapper">
+                    <p class="reveal-subtitle">Untuk Keluarga Duta Inspirasi Podcast Batch 20</p>
+                </div>
+                <p class="reveal-description">15 nama, 15 cerita, dan satu keluarga yang akan selalu dikenang.</p>
+                
+                <div class="btn-container">
+                    <button class="btn btn-next" onclick="nextSlide()">Next ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: PESAN APRESIASI -->
+        <div class="slide" id="slide-2">
+            <div class="slide-content text-left-mobile">
+                <div class="glass-panel text-panel">
+                    <div class="typing-container">
+                        <div id="typing-text" class="typing-content"></div>
+                        <span class="typing-cursor">|</span>
+                    </div>
+                </div>
+                <div class="btn-container row">
+                    <button class="btn btn-back" onclick="prevSlide()">⬅ Back</button>
+                    <button class="btn btn-next" onclick="nextSlide()">Next ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: OUR FAMILY -->
+        <div class="slide" id="slide-3">
+            <div class="slide-content">
+                <h2 class="section-title">OUR FAMILY</h2>
+                <div class="family-grid-container">
+                    <div class="family-list-scroll" id="family-list-scroll-content">
+                        <!-- JS will inject Facilitator Section and Members Section dynamically -->
+                    </div>
+                </div>
+                
+                <p class="family-quote">
+                    "Setiap nama memiliki cerita.<br>
+                    Setiap cerita memiliki kenangan.<br>
+                    Dan setiap kenangan akan selalu berarti."
+                </p>
+
+                <div class="btn-container row">
+                    <button class="btn btn-back" onclick="prevSlide()">⬅ Back</button>
+                    <button class="btn btn-next" onclick="nextSlide()">Next ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: GALERI KENANGAN -->
+        <div class="slide" id="slide-4">
+            <div class="slide-content gallery-content">
+                <h2 class="section-title">GALERI KENANGAN</h2>
+                
+                <div class="gallery-wrapper">
+                    <div class="gallery-grid" id="gallery-grid-pics">
+                        <!-- 17 images (2 facilitators first, then 15 members) will be injected here -->
+                    </div>
+                </div>
+
+                <p class="gallery-quote">
+                    "Beberapa foto mungkin hanya gambar.<br>
+                    Namun bagi kita, mereka adalah potongan cerita yang tidak bisa diulang."
+                </p>
+
+                <div class="btn-container row">
+                    <button class="btn btn-back" onclick="prevSlide()">⬅ Back</button>
+                    <button class="btn btn-next" onclick="nextSlide()">Next ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: FAREWELL -->
+        <div class="slide" id="slide-5">
+            <div class="slide-content farewell-content">
+                <div class="spotlight"></div>
+                <h1 class="farewell-title">THANK YOU</h1>
+                
+                <div class="farewell-names-container">
+                    <div id="farewell-name-display" class="farewell-name"></div>
+                    <div id="farewell-message-display" class="farewell-message"></div>
+                </div>
+
+                <div class="farewell-outro">
+                    <h2 class="batch-title">DUTA INSPIRASI PODCAST BATCH 20</h2>
+                    <p class="closing-quote">
+                        "Bukan tentang berapa lama kita bersama.<br>
+                        Tetapi tentang bagaimana kebersamaan itu meninggalkan jejak yang tidak akan pernah hilang."
+                    </p>
+                </div>
+
+                <div class="btn-container row">
+                    <button class="btn btn-back" onclick="prevSlide()">⬅ Back</button>
+                    <button class="btn btn-next" onclick="nextSlide()">Next ➜</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: END CREDITS -->
+        <div class="slide" id="slide-6">
+            <div class="slide-content credits-content">
+                <div class="starfield"></div>
+                <div class="credits-wrapper">
+                    <p class="credits-line">Terima kasih telah menjadi rumah selama tiga bulan.</p>
+                    <p class="credits-line">Kalian akan selalu menjadi bagian dari cerita yang indah.</p>
+                    <p class="credits-line">Sampai bertemu lagi di puncak kesuksesan masing-masing.</p>
+                    <div class="heart-container">
+                        <i class="fas fa-heart heart-icon"></i>
+                    </div>
+                </div>
+                
+                <div class="btn-container row credits-nav">
+                    <button class="btn btn-back" onclick="prevSlide()">⬅ Restart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal for zoom view -->
+    <div id="gallery-modal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <img class="modal-content" id="modal-img">
+            <div class="modal-info">
+                <div id="modal-owner" class="modal-owner-name"></div>
+                <div id="modal-caption" class="modal-caption-text"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
